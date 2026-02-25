@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DDYB S-1 Flowchart</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    body { background: #1F2D3D; margin: 20px; }
+    .mermaid { background: #1F2D3D; }
+  </style>
+</head>
+<body>
+  <div class="mermaid">
+    ---
+title: "DDYB S-1 Production Flowchart — Canonical (Reconciled)"
+---
+flowchart TD
+
+%% ============================================================
+%% DOMINION DYNASTY BANCSHARES, INC. — IPO (NASDAQ: DDYB)
+%% S-1 Production Process: Sep 9, 2025 → Feb 4, 2026
+%%
+%% COLOR KEY — LLM CAPABILITY
+%%   🟩 GREEN  (#2E7D32) = LLM can fully execute
+%%   🟦 BLUE   (#1565C0) = Human-LLM Collaborative (LLM drafts; human reviews/certifies)
+%%   🟥 RED    (#C62828) = Human-only (legal authority / signature / binding action)
+%%   🟧 ORANGE (#E65100) = Requires paywall / licensed external system
+%%
+%%   SCOPE: Phases 1–4 = Core S-1 production & filing
+%%          Phases 5–6 = Post-S-1: Effectiveness, roadshow & closing (supportive)
+%%
+%% PARTIES
+%%   DDYB/Issuer = Dominion Dynasty Bancshares management
+%%   LinWool LLP = Company Counsel (Thomas Werkheiser / Sarah Bennett)
+%%   IGG LLP     = Underwriters' Counsel (Anna Pinedo / Matthew Kluchenek)
+%%   MLP LLP     = Auditors (PCAOB-registered)
+%%   Brandy      = Lead Underwriter (Brandy & Associates, Inc.)
+%%   SEC         = Division of Corporation Finance, Office of Finance
+%% ============================================================
+
+    START([🏦 DDYB Board Approves IPO<br/>Sep 9, 2025]) --> P1A
+
+    %% ══════════════════════════════════════════
+    %% PHASE 1A — VDR READINESS
+    %% ══════════════════════════════════════════
+
+    subgraph P1A["PHASE 1A — VDR READINESS"]
+        direction TB
+        Issuer_EstablishVDR["DDYB Mgmt: Establish & populate<br/>VDR folders (Sections 1–13:<br/>Financials, Loans, Deposits, Regulatory,<br/>Governance, Risks, Capital, HR, Contracts)"]
+        Issuer_RunChecklistComparison["DDYB Mgmt: Run VDR index<br/>against S-1 checklist (bank-specific)"]
+        Issuer_FlagVDRGaps["DDYB Mgmt: Flag missing<br/>or incomplete VDR items"]
+        Issuer_ConfirmPhysicalComplete["DDYB Mgmt: Confirm physical<br/>completeness of VDR folders"]
+        Decision_VDRReady{"VDR ready for<br/>S-1 drafting?"}
+
+        Issuer_EstablishVDR --> Issuer_RunChecklistComparison
+        Issuer_RunChecklistComparison --> Issuer_FlagVDRGaps
+        Issuer_FlagVDRGaps --> Issuer_ConfirmPhysicalComplete
+        Issuer_ConfirmPhysicalComplete --> Decision_VDRReady
+        Decision_VDRReady -->|No| Issuer_RunChecklistComparison
+    end
+
+    Decision_VDRReady -->|Yes| P1B
+
+    %% ══════════════════════════════════════════
+    %% PHASE 1B — SECTION ASSIGNMENT & ORG MEETING
+    %% Sep 15, 2025
+    %% ══════════════════════════════════════════
+
+    subgraph P1B["PHASE 1B — SECTION ASSIGNMENT & ORG MEETING  |  Sep 15, 2025"]
+        direction TB
+        Issuer_AssignSectionOwners["DDYB Mgmt: Assign S-1 section owners<br/>(LinWool→Bus/Risk/Legal/Governance;<br/>MLP LLP→FS/SelFinData;<br/>Brandy→UoP/Cap/Dil; Mgmt→MD&A)"]
+        Issuer_HoldOrgMeeting["DDYB / LinWool / IGG / Brandy:<br/>Hold organizational meeting<br/>(Sep 15, 2025 — style guide,<br/>timeline, gun-jumping rules)"]
+
+        Issuer_AssignSectionOwners --> Issuer_HoldOrgMeeting
+    end
+
+    P1B --> P1C
+
+    %% ══════════════════════════════════════════
+    %% PHASE 1C — DUE DILIGENCE & INPUT PRODUCTION
+    %% Sep 22 – Oct 26, 2025
+    %% ══════════════════════════════════════════
+
+    subgraph P1C["PHASE 1C — DUE DILIGENCE & INPUT PRODUCTION  |  Sep 22 – Oct 26, 2025"]
+        direction TB
+        Acct_CommenceAudit["MLP LLP: Commence PCAOB audit<br/>of financial statements<br/>(2-yr EGC; Dec 31 FYE)"]
+        CompCounsel_ReviewMatlContracts["LinWool LLP: Review material contracts<br/>from VDR (FHLB, sub debt,<br/>employment agreements)"]
+        CompCounsel_ReviewRelPartyTxn["LinWool LLP: Review related-party<br/>transactions (Harrison Family<br/>Trust; insiders)"]
+        CompCounsel_ReviewLitigation["LinWool LLP: Review litigation,<br/>regulatory & CRA matters<br/>from VDR→Risks"]
+        CompCounsel_ReviewRegulatoryFilings["LinWool LLP: Review banking regulatory<br/>filings (FR Y-6/Y-9C, FDIC Call<br/>Report, VA BFI filings)"]
+        CompCounsel_FlagDDGaps["LinWool LLP: Flag DD gaps;<br/>issue supplemental DD requests"]
+        DDYB_CompileFinData["DDYB Mgmt: Compile loan portfolio,<br/>deposit base, capital ratios,<br/>NIM & credit quality data"]
+
+        Acct_CommenceAudit --> CompCounsel_FlagDDGaps
+        CompCounsel_ReviewMatlContracts --> CompCounsel_FlagDDGaps
+        CompCounsel_ReviewRelPartyTxn --> CompCounsel_FlagDDGaps
+        CompCounsel_ReviewLitigation --> CompCounsel_FlagDDGaps
+        CompCounsel_ReviewRegulatoryFilings --> CompCounsel_FlagDDGaps
+        DDYB_CompileFinData --> CompCounsel_FlagDDGaps
+    end
+
+    P1C --> P2A
+
+    %% ══════════════════════════════════════════
+    %% PHASE 2A — EXHIBIT & GOVERNANCE DRAFTING
+    %% ══════════════════════════════════════════
+
+    subgraph P2A["PHASE 2A — EXHIBIT & GOVERNANCE DOCUMENT DRAFTING"]
+        direction TB
+        CompCounsel_ExtractGovTerms["LinWool LLP: Extract governance terms<br/>from VDR→Governance<br/>(charter, bylaws, board committees)"]
+        CompCounsel_DraftCertIncorp["LinWool LLP: Draft/confirm Certificate<br/>of Incorporation (Delaware)"]
+        CompCounsel_DraftBylaws["LinWool LLP: Draft/confirm Bylaws<br/>(board composition, committees)"]
+        CompCounsel_DraftStockCert["LinWool LLP: Draft Form of Common<br/>Stock Certificate (Ex. 4.1)"]
+        CompCounsel_DraftRegRightsAgt["LinWool LLP: Draft Registration Rights<br/>Agreement (demand & piggyback;<br/>5%+ holders)"]
+        CompCounsel_DraftLTIP["LinWool LLP: Draft 2025 Omnibus<br/>Equity Incentive Plan & RSU Agreement"]
+        CompCounsel_DraftEmpAgts["LinWool LLP: Draft Employment Agreements<br/>(Harrison CEO; Morrison CFO)"]
+        CompCounsel_DraftIndemAgts["LinWool LLP: Draft Indemnification<br/>Agreements (directors & officers)"]
+        CompCounsel_PrepLegalOpinion["LinWool LLP: Prepare Ex. 5.1<br/>Legality Opinion on share issuance<br/>(licensed attorney — professional liability)"]
+        CompCounsel_DraftDirectorIndependence["LinWool LLP: Draft Director Independence<br/>Analysis (NASDAQ Rule 5605)<br/>(Harrison Family Trust 54.4% — identify<br/>independent vs. non-independent directors)"]
+
+        CompCounsel_ExtractGovTerms --> CompCounsel_DraftCertIncorp & CompCounsel_DraftBylaws & CompCounsel_DraftStockCert & CompCounsel_DraftRegRightsAgt & CompCounsel_DraftLTIP & CompCounsel_DraftEmpAgts & CompCounsel_DraftIndemAgts & CompCounsel_DraftDirectorIndependence
+        CompCounsel_DraftCertIncorp & CompCounsel_DraftBylaws & CompCounsel_DraftStockCert & CompCounsel_DraftRegRightsAgt & CompCounsel_DraftLTIP & CompCounsel_DraftEmpAgts & CompCounsel_DraftIndemAgts & CompCounsel_DraftDirectorIndependence --> CompCounsel_PrepLegalOpinion
+    end
+
+    P2A --> P2B
+
+    %% ══════════════════════════════════════════
+    %% PHASE 2B — PROSPECTUS DRAFTING
+    %% ══════════════════════════════════════════
+
+    subgraph P2B["PHASE 2B — S-1 PROSPECTUS DRAFTING"]
+        direction TB
+        CompCounsel_DraftBizSection["LinWool LLP: Draft Business section (Item 1)<br/>(banking model, 14 branches, VA/NC,<br/>loan/deposit mix, CRA, SBA platform)"]
+        CompCounsel_DraftCompStrengths["LinWool LLP: Draft competitive strengths<br/>(CRE/C&I expertise, VA/NC footprint,<br/>asset quality, EGC advantages)"]
+        CompCounsel_DraftBizStrategy["LinWool LLP: Draft growth strategy<br/>(organic loan growth, community bank M&A,<br/>digital banking buildout)"]
+        CompCounsel_VerifyRegConsist["LinWool LLP: Verify Item 1 consistency<br/>with regulatory filings<br/>(Fed/FDIC/VA BFI exam results)"]
+        Issuer_AnalyzeFinTrends["DDYB Mgmt (CFO): Analyze NIM, ROAE,<br/>ROAA, efficiency ratio trends<br/>from VDR→Financials"]
+        Issuer_DraftMDANarrative["DDYB Mgmt: Draft MD&A narrative<br/>(NIM, loan growth, deposit cost,<br/>CECL provision, capital ratios)"]
+        Issuer_MgmtVerifyMDA["DDYB CFO/CEO: Verify MD&A<br/>& certify numbers<br/>(SOX 302/906 accountability)"]
+        Issuer_GenerateMDATables["DDYB Mgmt: Generate MD&A tables<br/>(loan composition, deposit mix,<br/>NIM bridge, capital ratio trends)"]
+        CompCounsel_DraftCreditRisks["LinWool LLP: Draft credit & asset<br/>quality risk factors<br/>(CRE concentration, NPL trends)"]
+        CompCounsel_DraftRegulatoryRisks["LinWool LLP: Draft banking regulatory<br/>risk factors (Fed/FDIC/VA BFI,<br/>capital requirements, BSA/AML)"]
+        CompCounsel_DraftMktRisks["LinWool LLP: Draft market & interest<br/>rate risk factors (NIM sensitivity,<br/>deposit repricing, AOCI)"]
+        CompCounsel_DraftOtherRisks["LinWool LLP: Draft concentration &<br/>control risk factors<br/>(Harrison Family Trust 54.4% post-IPO)"]
+        CompCounsel_DraftAOCIOptOut["LinWool LLP: Draft AOCI Opt-Out<br/>Election documentation<br/>(regulatory capital — Reg Q;<br/>high-impact in current rate environment)"]
+        CompCounsel_CrossCheckSECTrends["LinWool LLP: Cross-check risk factors<br/>against SEC comment letter trends<br/>for community bank IPOs<br/>[Intelligize / Toppan Merrill — paywall]"]
+        CompCounsel_ExpandRiskFactors["LinWool LLP: Expand risk factors<br/>with mitigants & detailed<br/>disclosure language"]
+        CompCounsel_DraftLegalProc["LinWool LLP: Draft Item 3<br/>Legal Proceedings from VDR→Risks"]
+        Acct_PrepareFS["MLP LLP: Prepare Item 8 FS & Notes<br/>(PCAOB-audited; 2yr EGC;<br/>CECL; FV disclosures)"]
+        Issuer_ComputeUoP["DDYB Mgmt: Compute Use of Proceeds<br/>($76.6mm net: 45% bank capital,<br/>25% M&A reserve, 15% tech, 15% GCP)"]
+        Issuer_BuildCapDilTables["DDYB Mgmt: Build Capitalization<br/>& Dilution tables<br/>($25.70/share; 14.75mm shares post-IPO)"]
+        Issuer_BankersSetTerms["Brandy & Associates: Set final offering<br/>terms & verify cap/dil tables<br/>(3.25mm shares; 6.5% discount)"]
+        Acct_PrepareSelFinData["MLP LLP: Prepare Selected Financial<br/>Data from VDR→Financials<br/>(2yr — EGC exemption)"]
+        CompCounsel_DraftDivPolicy["LinWool LLP: Draft Dividend Policy<br/>(no near-term dividends;<br/>Fed approval required)"]
+        CompCounsel_DistillEquityStory["LinWool LLP: Distill equity story<br/>& investment highlights for Summary<br/>(community bank, VA/NC growth markets)"]
+        CompCounsel_CompileFinSummary["LinWool LLP: Compile summary<br/>financial data & offering terms"]
+        CompCounsel_DraftProspectusSummary["LinWool LLP: Draft Prospectus Summary<br/>(business overview, offering terms,<br/>use of proceeds, risk factor summary)"]
+        CompCounsel_DraftFLSCautionaryNote["LinWool LLP: Draft standalone<br/>Cautionary Note Regarding<br/>Forward-Looking Statements<br/>(PSLRA safe harbor language)"]
+        CompCounsel_DraftSharesEligibleFutureSale["LinWool LLP: Draft Shares Eligible<br/>for Future Sale section<br/>(Rule 144, lock-up expiration Aug 1, 2026;<br/>11.5M shares / 78% of post-IPO float)"]
+        CompCounsel_DraftUnitsDesc["LinWool LLP: Draft Description of<br/>Capital Stock (common stock rights,<br/>DEL anti-takeover provisions)"]
+        CompCounsel_DraftSellingStockholders["LinWool LLP: Draft Selling Stockholders<br/>(100% primary offering;<br/>no selling shareholders)"]
+        CompCounsel_DraftUnderwriting["LinWool LLP: Draft Underwriting section<br/>(Brandy 85% / Abby Scott & JMS 15%;<br/>6.5% discount; Reg M stabilization)"]
+        CompCounsel_PreparePartII["LinWool LLP: Prepare Part II<br/>(indemnification, unregistered sales,<br/>offering expenses, undertakings)"]
+        CompCounsel_CompileMatlContracts["LinWool LLP: Compile material contracts<br/>as exhibits (FHLB, sub debt indenture,<br/>employment agts, equity plan)"]
+        CompCounsel_ObtainExhibitConsents["LinWool LLP: Obtain auditor consent<br/>(MLP LLP Ex. 23.1) &<br/>counsel consent (Ex. 23.2 / Ex. 5.1)"]
+        CompCounsel_IndexOrgDocs["LinWool LLP: Index all exhibits;<br/>verify exhibit list completeness<br/>(Ex. 1.1 through Ex. 107)"]
+        Decision_SectionsConsistent{"Sections internally<br/>consistent?"}
+
+        CompCounsel_DraftBizSection --> CompCounsel_DraftCompStrengths & CompCounsel_DraftBizStrategy
+        CompCounsel_DraftCompStrengths & CompCounsel_DraftBizStrategy --> CompCounsel_VerifyRegConsist
+        CompCounsel_VerifyRegConsist --> Issuer_AnalyzeFinTrends
+        Issuer_AnalyzeFinTrends --> Issuer_DraftMDANarrative --> Issuer_MgmtVerifyMDA --> Issuer_GenerateMDATables
+        Issuer_GenerateMDATables --> CompCounsel_DraftCreditRisks & CompCounsel_DraftRegulatoryRisks & CompCounsel_DraftMktRisks & CompCounsel_DraftOtherRisks & CompCounsel_DraftAOCIOptOut
+        CompCounsel_DraftCreditRisks & CompCounsel_DraftRegulatoryRisks & CompCounsel_DraftMktRisks & CompCounsel_DraftOtherRisks & CompCounsel_DraftAOCIOptOut --> CompCounsel_CrossCheckSECTrends
+        CompCounsel_CrossCheckSECTrends --> CompCounsel_ExpandRiskFactors --> CompCounsel_DraftLegalProc --> Acct_PrepareFS
+        Acct_PrepareFS --> Issuer_ComputeUoP & Issuer_BuildCapDilTables
+        Issuer_ComputeUoP & Issuer_BuildCapDilTables --> Issuer_BankersSetTerms --> Acct_PrepareSelFinData
+        Acct_PrepareSelFinData --> CompCounsel_DraftDivPolicy --> CompCounsel_DistillEquityStory --> CompCounsel_CompileFinSummary --> CompCounsel_DraftProspectusSummary
+        CompCounsel_DraftProspectusSummary --> CompCounsel_DraftFLSCautionaryNote & CompCounsel_DraftUnitsDesc & CompCounsel_DraftSellingStockholders & CompCounsel_DraftSharesEligibleFutureSale
+        CompCounsel_DraftFLSCautionaryNote & CompCounsel_DraftUnitsDesc & CompCounsel_DraftSellingStockholders & CompCounsel_DraftSharesEligibleFutureSale --> CompCounsel_DraftUnderwriting --> CompCounsel_PreparePartII
+        CompCounsel_PreparePartII --> CompCounsel_CompileMatlContracts & CompCounsel_ObtainExhibitConsents
+        CompCounsel_CompileMatlContracts & CompCounsel_ObtainExhibitConsents --> CompCounsel_IndexOrgDocs --> Decision_SectionsConsistent
+        Decision_SectionsConsistent -->|No| CompCounsel_DraftBizSection
+    end
+
+    Decision_SectionsConsistent -->|Yes| P2C
+
+    %% ══════════════════════════════════════════
+    %% PHASE 2C — INTERNAL REVIEW CYCLES
+    %% ══════════════════════════════════════════
+
+    subgraph P2C["PHASE 2C — INTERNAL REVIEW CYCLES"]
+        direction TB
+        CompCounsel_Review1VDR["LinWool LLP: Review Round 1 —<br/>cross-check all sections against VDR<br/>(numbers foot; sources match)"]
+        CompCounsel_Review2CrossRefs["LinWool LLP: Review Round 2 —<br/>cross-refs, defined terms, financial ties<br/>(MD&A → FS → Summary → Cap/Dil)"]
+        CompCounsel_CheckDefinedTerms["LinWool LLP: Cross-check defined<br/>terms consistency; flag mismatches"]
+        CompCounsel_CheckNarrConsist["LinWool LLP: Check narrative consistency<br/>across all sections (reg filings,<br/>exam results, financials)"]
+        CompCounsel_ReviewGunJumping["LinWool LLP: Review for gun-jumping<br/>compliance (30-day bright-line test)"]
+        CompCounsel_VerifyFLSSafeHarbor["LinWool LLP: Verify forward-looking<br/>statement safe harbor language"]
+        CompCounsel_VerifyBankingDisclosures["LinWool LLP: Verify banking-specific<br/>disclosures (CECL, CRA rating,<br/>capital ratios, AOCI opt-out, EGC status)"]
+        CompCounsel_Section11Review["LinWool LLP: Full Section 11 liability<br/>review of registration statement<br/>(professional accountability — sign-off gate)"]
+        Decision_ReviewResolved{"All review comments<br/>resolved?"}
+        Issuer_FinalSignOff["DDYB CEO Harrison / CFO Morrison:<br/>Execute final sign-off on draft S-1<br/>(personal execution required by securities law)"]
+
+        CompCounsel_Review1VDR --> CompCounsel_Review2CrossRefs --> CompCounsel_CheckDefinedTerms --> CompCounsel_CheckNarrConsist --> CompCounsel_ReviewGunJumping --> CompCounsel_VerifyFLSSafeHarbor --> CompCounsel_VerifyBankingDisclosures --> CompCounsel_Section11Review --> Decision_ReviewResolved
+        Decision_ReviewResolved -->|No| CompCounsel_Review1VDR
+        Decision_ReviewResolved -->|Yes| Issuer_FinalSignOff
+    end
+
+    Issuer_FinalSignOff --> P3
+
+    %% ══════════════════════════════════════════
+    %% PHASE 3 — S-1 FILING PREPARATION
+    %% Nov 10–14, 2025
+    %% ══════════════════════════════════════════
+
+    subgraph P3["PHASE 3 — S-1 FILING PREPARATION  |  Nov 10–14, 2025"]
+        direction TB
+        CompCounsel_ObtainCUSIP["LinWool LLP: Obtain CUSIP number<br/>(Computershare as transfer agent)<br/>[CUSIP Global Services — paywall]"]
+        TA_ExecuteTransferAgentAgreement["Computershare: Execute Transfer<br/>Agent Agreement with DDYB<br/>(appoint Computershare as TA;<br/>configure DRS book-entry system)"]
+        CompCounsel_CollectSigPages["LinWool LLP: Collect executed signature<br/>pages & powers of attorney<br/>(Harrison, Morrison, all directors)"]
+        CompCounsel_ObtainCIKCCC["LinWool LLP: Obtain CIK/CCC<br/>EDGAR codes for DDYB<br/>(first-time filer — identity verification)"]
+        CompCounsel_CheckRegSK["LinWool LLP: Check Reg S-K<br/>narrative disclosure requirements<br/>(Items 101, 103, 303, 401–408)"]
+        CompCounsel_CheckRegSX["LinWool LLP: Check Reg S-X<br/>financial statement requirements<br/>(Article 9 bank FS rules)"]
+        CompCounsel_VerifySigExhibits["LinWool LLP: Verify signatures,<br/>powers of attorney & exhibit list<br/>(Ex. 1.1 through Ex. 107)"]
+        CompCounsel_Edgarize["LinWool LLP: Edgarize S-1 & exhibits;<br/>iXBRL tagging; test EDGAR filing<br/>[Workiva / Donnelley — paywall]"]
+        CompCounsel_PrepareRule134["LinWool LLP: Prepare Rule 134<br/>press release"]
+        CompCounsel_PrepareCTRequests["LinWool LLP: Prepare Confidential<br/>Treatment Requests (if needed)<br/>for sensitive exhibit terms<br/>(FHLB pricing, employment thresholds)<br/>[conditional — attorney judgment]"]
+        Decision_S1Ready{"S-1 ready for<br/>confidential submission?"}
+
+        CompCounsel_ObtainCUSIP & TA_ExecuteTransferAgentAgreement & CompCounsel_CollectSigPages & CompCounsel_ObtainCIKCCC --> CompCounsel_CheckRegSK --> CompCounsel_CheckRegSX --> CompCounsel_VerifySigExhibits --> CompCounsel_Edgarize --> CompCounsel_PrepareRule134 & CompCounsel_PrepareCTRequests
+        CompCounsel_PrepareRule134 & CompCounsel_PrepareCTRequests --> Decision_S1Ready
+        Decision_S1Ready -->|No| CompCounsel_CheckRegSK
+    end
+
+    Decision_S1Ready -->|Yes| P4A
+
+    %% ══════════════════════════════════════════
+    %% PHASE 4A — CONFIDENTIAL SUBMISSION
+    %% Nov 15, 2025
+    %% ══════════════════════════════════════════
+
+    subgraph P4A["PHASE 4A — CONFIDENTIAL SUBMISSION  |  Nov 15, 2025"]
+        direction TB
+        CompCounsel_AssembleDRSPackage["LinWool LLP: Assemble final S-1<br/>+ all exhibits into DRS package"]
+        CompCounsel_VerifyExhibitsAttached["LinWool LLP: Verify all exhibits<br/>& consents attached<br/>(MLP LLP Ex. 23.1; LinWool Ex. 23.2)"]
+        CompCounsel_CounselConfirmDRS["LinWool LLP: Counsel confirms<br/>DRS completeness for submission<br/>(professional accountability)"]
+        Acct_ObtainAuditorConsent["MLP LLP: Obtain & sign Auditor<br/>Consent (Ex. 23.1; W. Santos, partner)"]
+        CompCounsel_SubmitDRS["LinWool LLP: Submit confidential DRS<br/>via EDGAR (Nov 15, 2025;<br/>File No. 333-283847)"]
+        UWCounsel_FileFINRA["IGG LLP: File with FINRA within<br/>1 business day (Rule 5110;<br/>6.5% discount review)"]
+        UWCounsel_SubmitNASDAQ["IGG LLP: Submit S-1 to NASDAQ<br/>Listing Qualifications<br/>(ticker DDYB)"]
+        Acct_ComfortLetterScope["MLP LLP: Discuss comfort letter scope<br/>(AS 6101); agree procedures<br/>with underwriters; deliver draft"]
+        Acct_CircleUpComfortLetter["MLP LLP: Conduct comfort letter<br/>circle-up — tie every number in<br/>prospectus to general ledger<br/>(massive workstream pre-pricing)"]
+
+        CompCounsel_AssembleDRSPackage --> CompCounsel_VerifyExhibitsAttached --> CompCounsel_CounselConfirmDRS --> Acct_ObtainAuditorConsent --> CompCounsel_SubmitDRS
+        CompCounsel_SubmitDRS --> UWCounsel_FileFINRA & UWCounsel_SubmitNASDAQ & Acct_ComfortLetterScope
+        Acct_ComfortLetterScope --> Acct_CircleUpComfortLetter
+    end
+
+    P4A --> P4B
+
+    %% ══════════════════════════════════════════
+    %% PHASE 4B — SEC REVIEW & AMENDMENT CYCLE
+    %% Dec 20, 2025 – Jan 28, 2026
+    %% ══════════════════════════════════════════
+
+    subgraph P4B["PHASE 4B — SEC REVIEW & AMENDMENT CYCLE  |  Dec 20, 2025 – Jan 28, 2026"]
+        direction TB
+        SEC_AssignExaminer["SEC: Assigns examiner team<br/>(Div of Corp Finance —<br/>banking industry specialists)"]
+        SEC_CommentLetterReceived{"SEC comment letter<br/>received?<br/>(Dec 20, 2025)"}
+        CompCounsel_CategorizeSECComments["LinWool LLP: Categorize SEC comments<br/>by section (MD&A, capital, credit risk,<br/>governance, regulatory) — Round 1: 12 items"]
+        CompCounsel_DraftResponseLetter["LinWool LLP: Draft response letter<br/>addressing each SEC comment<br/>(Jan 3, 2026 response)"]
+        CompCounsel_DraftS1AAmendments["LinWool LLP: Draft S-1/A amendments<br/>per responses"]
+        CompCounsel_CounselMgmtReview["LinWool LLP + DDYB Mgmt:<br/>Review & approve responses<br/>before filing"]
+        CompCounsel_FileAmendedDRS["LinWool LLP: File amended DRS (S-1/A)<br/>via EDGAR<br/>(Jan 3 / Jan 17 / Jan 28, 2026)"]
+        SEC_FollowUpComments{"SEC follow-up<br/>comments?<br/>(Jan 10, 2026 — 5 items)"}
+        SEC_AllCommentsCleared{"All 19 SEC comments<br/>cleared?"}
+        CompCounsel_PublicFileConf["LinWool LLP: Publicly file all prior<br/>confidential submissions via EDGAR<br/>(15+ days before roadshow — Jan 6, 2026)"]
+        UWCounsel_UpdateFINRA["IGG LLP: Update FINRA filing;<br/>pay additional fees if needed"]
+        FINRA_ReviewUnderwritingTerms["FINRA: Conduct Rule 5110<br/>underwriting compensation review<br/>(6.5% discount; Brandy 85% allocation)"]
+        FINRA_NoObjections{"FINRA: No Objections<br/>on underwriting terms?"}
+        UWCounsel_ObtainFINRALetter["IGG LLP: Obtain & file FINRA<br/>No Objections letter<br/>(prerequisite to SEC effectiveness)"]
+        NASDAQ_ReviewListingApp["NASDAQ: Review listing application<br/>against Rule 5505 standards<br/>(market cap, float, bid price,<br/>governance — DDYB ticker)"]
+        NASDAQ_IssueConditionalApproval["NASDAQ: Issue conditional<br/>approval letter<br/>(prerequisite to roadshow launch)"]
+        NASDAQ_ConditionalApproved{"NASDAQ listing<br/>conditionally approved?"}
+
+        SEC_AssignExaminer --> SEC_CommentLetterReceived
+        SEC_CommentLetterReceived -->|Pending| SEC_CommentLetterReceived
+        SEC_CommentLetterReceived -->|Yes| CompCounsel_CategorizeSECComments
+        CompCounsel_CategorizeSECComments --> CompCounsel_DraftResponseLetter --> CompCounsel_DraftS1AAmendments --> CompCounsel_CounselMgmtReview --> CompCounsel_FileAmendedDRS
+        CompCounsel_FileAmendedDRS --> SEC_FollowUpComments
+        SEC_FollowUpComments -->|Yes| CompCounsel_CategorizeSECComments
+        SEC_FollowUpComments -->|No| SEC_AllCommentsCleared
+        SEC_AllCommentsCleared -->|No| CompCounsel_CategorizeSECComments
+        SEC_AllCommentsCleared -->|Yes| CompCounsel_PublicFileConf
+        CompCounsel_PublicFileConf --> UWCounsel_UpdateFINRA --> FINRA_ReviewUnderwritingTerms --> FINRA_NoObjections
+        FINRA_NoObjections -->|Objection| UWCounsel_UpdateFINRA
+        FINRA_NoObjections -->|No Objections| UWCounsel_ObtainFINRALetter
+        UWCounsel_SubmitNASDAQ --> NASDAQ_ReviewListingApp --> NASDAQ_IssueConditionalApproval --> NASDAQ_ConditionalApproved
+        NASDAQ_ConditionalApproved -->|No| UWCounsel_SubmitNASDAQ
+    end
+
+    NASDAQ_ConditionalApproved -->|Yes| P5
+    UWCounsel_ObtainFINRALetter --> P6
+
+    %% ══════════════════════════════════════════
+    %% PHASE 5 — PRE-EFFECTIVENESS & ROADSHOW
+    %% Jan 24 – Feb 2, 2026
+    %% ══════════════════════════════════════════
+
+    subgraph P5["PHASE 5 [POST-S-1] — PRE-EFFECTIVENESS & ROADSHOW  |  Jan 24 – Feb 2, 2026"]
+        direction TB
+        CompCounsel_FileRedHerring["LinWool LLP: File & print red herring<br/>preliminary prospectus via EDGAR<br/>(Jan 25, 2026 — roadshow launch)"]
+        UWCounsel_PrepareBlueSky["IGG LLP: Prepare Blue Sky memo<br/>(50-state survey; banking<br/>securities exemptions)<br/>[Bloomberg Law / CT Corp — paywall]"]
+        CompCounsel_ReviewRoadshow["LinWool LLP: Review roadshow materials<br/>for S-1 consistency & gun-jumping<br/>(Brandy / Abby Scott / JMS roadshow)"]
+        CompCounsel_IssueLaunchPR["LinWool LLP: Issue Rule 134<br/>launch press release"]
+        CompCounsel_PrepareForm3s["LinWool LLP: Prepare Form 3s<br/>(Sec 16 — Harrison, Morrison,<br/>directors beneficial ownership)"]
+        CompCounsel_PrepareForm8A["LinWool LLP: Prepare Form 8-A<br/>(Exchange Act registration;<br/>NASDAQ listing)"]
+        CompCounsel_FinalizeListingApp["IGG LLP / LinWool LLP:<br/>Finalize NASDAQ listing application;<br/>confirm conditional approval"]
+        Issuer_ConductRoadshow["DDYB Mgmt + Brandy & Associates:<br/>Conduct investor roadshow<br/>(NY, Boston, Philly, Charlotte, Atlanta)<br/>Jan 25 – Feb 2, 2026"]
+        Decision_FSCurrent{"FS current under<br/>135-day staleness rule?<br/>(Primary: Dec 31, 2025 audited FS<br/>required for Feb 2026 effectiveness;<br/>2024 FS = prior comparative period;<br/>2025 audit must be substantially<br/>complete by Jan 2026 roadshow)"}
+        Decision_PreEffConditions{"All pre-effectiveness<br/>conditions met?<br/>(FINRA, NASDAQ, FS,<br/>consents, comfort letter)"}
+
+        CompCounsel_FileRedHerring & UWCounsel_PrepareBlueSky & CompCounsel_ReviewRoadshow --> CompCounsel_IssueLaunchPR
+        CompCounsel_PrepareForm3s & CompCounsel_PrepareForm8A --> CompCounsel_FinalizeListingApp
+        CompCounsel_IssueLaunchPR --> Issuer_ConductRoadshow
+        CompCounsel_FinalizeListingApp --> Decision_FSCurrent
+        Issuer_ConductRoadshow --> Decision_FSCurrent
+        Decision_FSCurrent -->|No — Stale| CompCounsel_FileAmendedDRS
+        Decision_FSCurrent -->|Yes — Current| Decision_PreEffConditions
+        Acct_CircleUpComfortLetter --> Decision_PreEffConditions
+        Decision_PreEffConditions -->|No| CompCounsel_FinalizeListingApp
+    end
+
+    Decision_PreEffConditions -->|Yes| P6
+
+    %% ══════════════════════════════════════════
+    %% PHASE 6 — EFFECTIVENESS, PRICING & CLOSING
+    %% Feb 2–6, 2026
+    %% ══════════════════════════════════════════
+
+    subgraph P6["PHASE 6 [POST-S-1] — EFFECTIVENESS, PRICING & CLOSING  |  Feb 2–4, 2026"]
+        direction TB
+        Issuer_BringDownDD["LinWool / IGG / MLP LLP + Mgmt:<br/>Conduct bring-down DD call<br/>(confirm no material changes — Feb 2)"]
+        CompCounsel_RequestAccel["LinWool LLP: Deliver Rule 461<br/>acceleration request to SEC<br/>(Jan 24, 2026; 2 bus. days prior)"]
+        UW_JoinAccelRequest["Brandy & Associates: Deliver letter<br/>joining acceleration request<br/>(registered broker-dealer signature)"]
+        SEC_DeclaresEffective{"SEC declares<br/>S-1 effective?<br/>(Feb 2, 2026)"}
+        Issuer_PricingCall["DDYB / Brandy & Associates:<br/>Pricing call — set final price<br/>$25.70/share  |  Feb 2 evening"]
+        CompCounsel_ExecuteUWAgt["LinWool / IGG / all parties:<br/>Execute Underwriting Agreement<br/>(Brandy 85% / Abby Scott & JMS 15%)"]
+        CompCounsel_File424b4["LinWool LLP: File Rule 424(b)(4)<br/>final prospectus with pricing<br/>via EDGAR  |  Feb 3, 2026"]
+        Milestone_Trading(["🟢 DDYB COMMENCES TRADING<br/>NASDAQ: DDYB<br/>Feb 3, 2026 | $25.70/share"])
+        UW_DTCSettlement["Brandy & Associates:<br/>DTC/DTCC settlement instructions<br/>(T+1 — Feb 4, 2026;<br/>SEC Rule 15c6-1 effective May 2024)"]
+        UW_GreenshoeDecision["Brandy & Associates:<br/>Greenshoe / stabilization decision<br/>(30-day window; 487,500 shares option;<br/>deadline Mar 2, 2026)"]
+        TA_SetupShareholderRecords["Computershare: Set up shareholder<br/>registry & DRS accounts<br/>(book-entry; pre-trading config;<br/>NASDAQ DRS eligibility)"]
+        TA_CoordinateDTCSettlement["Computershare: Coordinate T+1<br/>DTC/DTCC share delivery<br/>(Feb 4, 2026 — execute physical<br/>settlement with DTC)"]
+
+        Issuer_BringDownDD --> CompCounsel_RequestAccel --> UW_JoinAccelRequest --> SEC_DeclaresEffective
+        UWCounsel_ObtainFINRALetter --> SEC_DeclaresEffective
+        SEC_DeclaresEffective -->|No| CompCounsel_CategorizeSECComments
+        SEC_DeclaresEffective -->|Yes| Issuer_PricingCall --> CompCounsel_ExecuteUWAgt --> CompCounsel_File424b4 --> Milestone_Trading
+        Milestone_Trading --> TA_SetupShareholderRecords --> TA_CoordinateDTCSettlement
+        Milestone_Trading --> UW_DTCSettlement
+        UW_DTCSettlement & TA_CoordinateDTCSettlement --> END_GATE(["All settlement<br/>parties confirmed?"])
+        SEC_DeclaresEffective -->|Yes| UW_GreenshoeDecision
+    end
+
+    END_GATE --> END_NODE([✅ DDYB IPO COMPLETE<br/>Gross Proceeds: $83.5M base / $96.1M w/ greenshoe<br/>Settlement: Feb 4, 2026 — T+1<br/>Lock-up release: Aug 1, 2026<br/>Quiet period expires: Feb 28, 2026])
+
+    %% ══════════════════════════════════════════
+    %% STYLE DEFINITIONS
+    %% GREEN  #2E7D32 = LLM can fully execute (no human review required)
+    %% BLUE   #1565C0 = Human-LLM Collaborative (LLM drafts; human reviews/certifies)
+    %% RED    #C62828 = Human only (zero LLM role; binding authority/signature/action)
+    %% ORANGE #E65100 = Paywall / external licensed system required
+    %%
+    %% SCOPE: Phases 1A–4B = Core S-1 production & SEC filing
+    %%        Phases 5–6   = Post-S-1: Effectiveness, roadshow & closing
+    %% ══════════════════════════════════════════
+
+    %% GREEN nodes — LLM can fully execute
+    style Issuer_RunChecklistComparison       fill:#2E7D32,color:#FFF,stroke:#000
+    style Issuer_FlagVDRGaps                  fill:#2E7D32,color:#FFF,stroke:#000
+    style DDYB_CompileFinData                 fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_ReviewMatlContracts                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_ReviewRelPartyTxn                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_ReviewLitigation                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_ReviewRegulatoryFilings fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_FlagDDGaps                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_ExtractGovTerms         fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_DraftCertIncorp                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftBylaws                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftStockCert                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftRegRightsAgt                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftLTIP                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftEmpAgts                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftIndemAgts                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftBizSection                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftCompStrengths                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftBizStrategy                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_VerifyRegConsist        fill:#2E7D32,color:#FFF,stroke:#000
+    style Issuer_AnalyzeFinTrends             fill:#2E7D32,color:#FFF,stroke:#000
+    style Issuer_DraftMDANarrative                         fill:#1565C0,color:#FFF,stroke:#000
+    style Issuer_GenerateMDATables            fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_DraftCreditRisks                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftRegulatoryRisks                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftMktRisks                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftOtherRisks                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_ExpandRiskFactors                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftLegalProc                         fill:#1565C0,color:#FFF,stroke:#000
+    style Issuer_ComputeUoP                   fill:#2E7D32,color:#FFF,stroke:#000
+    style Issuer_BuildCapDilTables            fill:#2E7D32,color:#FFF,stroke:#000
+    style Acct_PrepareSelFinData                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftDivPolicy                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DistillEquityStory                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_CompileFinSummary                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftProspectusSummary                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftFLSCautionaryNote        fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_DraftSharesEligibleFutureSale fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_DraftUnitsDesc                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftSellingStockholders fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_DraftUnderwriting                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_PreparePartII                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_CompileMatlContracts    fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_IndexOrgDocs            fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_Review1VDR              fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_Review2CrossRefs        fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_CheckDefinedTerms       fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_CheckNarrConsist        fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_ReviewGunJumping                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_VerifyFLSSafeHarbor     fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_VerifyBankingDisclosures                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_CheckRegSK              fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_CheckRegSX              fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_VerifySigExhibits       fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_PrepareRule134          fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_PrepareCTRequests                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_AssembleDRSPackage      fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_VerifyExhibitsAttached  fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_CategorizeSECComments   fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_DraftResponseLetter                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftS1AAmendments                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_ReviewRoadshow                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_IssueLaunchPR           fill:#2E7D32,color:#FFF,stroke:#000
+    style CompCounsel_PrepareForm3s                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_PrepareForm8A                         fill:#1565C0,color:#FFF,stroke:#000
+
+    %% RED nodes — Human only
+    style Issuer_EstablishVDR                 fill:#C62828,color:#FFF,stroke:#000
+    style Issuer_ConfirmPhysicalComplete      fill:#C62828,color:#FFF,stroke:#000
+    style Issuer_AssignSectionOwners          fill:#C62828,color:#FFF,stroke:#000
+    style Issuer_HoldOrgMeeting               fill:#C62828,color:#FFF,stroke:#000
+    style Acct_CommenceAudit                  fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_PrepLegalOpinion        fill:#C62828,color:#FFF,stroke:#000
+    style Issuer_MgmtVerifyMDA                fill:#C62828,color:#FFF,stroke:#000
+    style Acct_PrepareFS                      fill:#C62828,color:#FFF,stroke:#000
+    style Issuer_BankersSetTerms              fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_ObtainExhibitConsents   fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_Section11Review         fill:#C62828,color:#FFF,stroke:#000
+    style Issuer_FinalSignOff                 fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_CollectSigPages         fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_ObtainCIKCCC            fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_CounselConfirmDRS       fill:#C62828,color:#FFF,stroke:#000
+    style Acct_ObtainAuditorConsent           fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_SubmitDRS               fill:#C62828,color:#FFF,stroke:#000
+    style UWCounsel_FileFINRA                 fill:#C62828,color:#FFF,stroke:#000
+    style UWCounsel_SubmitNASDAQ              fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_DraftDirectorIndependence                         fill:#1565C0,color:#FFF,stroke:#000
+    style CompCounsel_DraftAOCIOptOut                         fill:#1565C0,color:#FFF,stroke:#000
+    style Acct_CircleUpComfortLetter            fill:#C62828,color:#FFF,stroke:#000
+    style Acct_ComfortLetterScope             fill:#C62828,color:#FFF,stroke:#000
+    style SEC_AssignExaminer                  fill:#C62828,color:#FFF,stroke:#000
+    style FINRA_ReviewUnderwritingTerms       fill:#C62828,color:#FFF,stroke:#000
+    style UWCounsel_ObtainFINRALetter         fill:#C62828,color:#FFF,stroke:#000
+    style NASDAQ_ReviewListingApp             fill:#C62828,color:#FFF,stroke:#000
+    style NASDAQ_IssueConditionalApproval     fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_CounselMgmtReview       fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_FileAmendedDRS          fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_PublicFileConf          fill:#C62828,color:#FFF,stroke:#000
+    style UWCounsel_UpdateFINRA               fill:#C62828,color:#FFF,stroke:#000
+    style UWCounsel_ObtainFINRALetter         fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_FileRedHerring          fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_FinalizeListingApp      fill:#C62828,color:#FFF,stroke:#000
+    style Issuer_ConductRoadshow              fill:#C62828,color:#FFF,stroke:#000
+    style Issuer_BringDownDD                  fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_RequestAccel                         fill:#1565C0,color:#FFF,stroke:#000
+    style UW_JoinAccelRequest                 fill:#C62828,color:#FFF,stroke:#000
+    style Issuer_PricingCall                  fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_ExecuteUWAgt            fill:#C62828,color:#FFF,stroke:#000
+    style CompCounsel_File424b4               fill:#C62828,color:#FFF,stroke:#000
+    style UW_DTCSettlement                    fill:#C62828,color:#FFF,stroke:#000
+    style TA_ExecuteTransferAgentAgreement    fill:#C62828,color:#FFF,stroke:#000
+    style TA_SetupShareholderRecords          fill:#C62828,color:#FFF,stroke:#000
+    style TA_CoordinateDTCSettlement          fill:#C62828,color:#FFF,stroke:#000
+    style UW_GreenshoeDecision                fill:#C62828,color:#FFF,stroke:#000
+
+    %% ORANGE nodes — Paywall / external system
+    style CompCounsel_CrossCheckSECTrends     fill:#E65100,color:#FFF,stroke:#000
+    style CompCounsel_ObtainCUSIP             fill:#E65100,color:#FFF,stroke:#000
+    style CompCounsel_Edgarize                fill:#E65100,color:#FFF,stroke:#000
+    style UWCounsel_PrepareBlueSky            fill:#E65100,color:#FFF,stroke:#000
+
+  </div>
+  <script>
+    mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+  </script>
+</body>
+</html>
