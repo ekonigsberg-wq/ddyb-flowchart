@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MD&A Drafting Workflow — S-1 Filing</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+
+  :root {
+    --navy: #0B1929;
+    --dark: #0D2137;
+    --mid: #1A3A5C;
+    --accent: #C9A84C;
+    --accent-light: #E8C97A;
+    --text: #E8EDF2;
+    --muted: #7A96B0;
+    --rule: rgba(201,168,76,0.25);
+    --red: #C25B4A;
+    --green: #4A8C6F;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    min-height: 100vh;
+    padding: 48px 32px 80px;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+  }
+
+  .rule {
+    width: 60px;
+    height: 2px;
+    background: var(--accent);
+    margin: 20px auto;
+    opacity: 0.6;
+  }
+
+  .legend {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .dot-llm { background: #2A5298; border: 1px solid #4A72B8; }
+  .dot-cfo { background: #4A8C6F; border: 1px solid #6AAC8F; }
+  .dot-atty { background: #7A4E8C; border: 1px solid #9A6EAC; }
+  .dot-decision { background: #C25B4A; border: 1px solid #E27B6A; }
+  .dot-data { background: #7A6030; border: 1px solid #C9A84C; }
+
+  .diagram-wrapper {
+    background: var(--dark);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 32px 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    overflow-x: auto;
+  }
+
+  .diagram-wrapper::before {
+    content: 'WORKFLOW / MD&A SECTION 303';
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    opacity: 0.6;
+  }
+
+  .mermaid {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Override Mermaid SVG styles */
+  .mermaid svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .footer-note {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    opacity: 0.6;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="eyebrow">Dominion Dynasty Bancshares · Form S-1</div>
+  <h1>MD&amp;A Drafting <span>Workflow</span></h1>
+  <div class="rule"></div>
+  <div class="subtitle">Management's Discussion &amp; Analysis — Item 303 · End-to-End Process</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-data"></div>Data / Input Source</div>
+  <div class="legend-item"><div class="legend-dot dot-llm"></div>LLM / AI Drafting</div>
+  <div class="legend-item"><div class="legend-dot dot-cfo"></div>CFO / Management Review</div>
+  <div class="legend-item"><div class="legend-dot dot-atty"></div>Attorney Review</div>
+  <div class="legend-item"><div class="legend-dot dot-decision"></div>Decision / Gate</div>
+</div>
+
+<div class="diagram-wrapper">
+  <div class="mermaid">
+flowchart TD
+    A([📂 Data Ingestion]):::data
+    A --> A1[Call Reports\nFFIEC 031 Q3 2025]:::data
+    A --> A2[Audited Financials\nFY 2022–2024]:::data
+    A --> A3[VDR / Management\nFinancial Inputs]:::data
+    A --> A4[Regulatory Capital\nCalculations]:::data
+
+    A1 & A2 & A3 & A4 --> B
+
+    B([🤖 LLM: Financial\nTable Generation]):::llm
+    B --> B1[Income Statement\nTrend Tables]:::llm
+    B --> B2[Balance Sheet\nSummary Tables]:::llm
+    B --> B3[NIM · ROAE · Efficiency\nRatio Analysis]:::llm
+
+    B1 & B2 & B3 --> C
+
+    C([🤖 LLM: Narrative\nDraft — Results of Operations]):::llm
+    C --> C1[Net Interest Income\nDiscussion]:::llm
+    C --> C2[Noninterest Income\n& Expense Commentary]:::llm
+    C --> C3[Provision for Credit\nLosses Discussion]:::llm
+
+    C1 & C2 & C3 --> D
+
+    D([🤖 LLM: Narrative\nDraft — Financial Condition]):::llm
+    D --> D1[Loan Portfolio Quality\nCRE Concentration]:::llm
+    D --> D2[Deposit Base &\nLiquidity Discussion]:::llm
+    D --> D3[Capital Adequacy\nItem 303 Compliance]:::llm
+
+    D1 & D2 & D3 --> E
+
+    E([🤖 LLM: Forward-Looking\nStatements + FLS Legends]):::llm
+    E --> F
+
+    F{CFO Review:\nNumerical Accuracy\n& Tone}:::decision
+    F -- Revisions Required --> C
+    F -- Approved --> G
+
+    G([👔 CFO: SOX 302/906\nCertification Prep]):::cfo
+    G --> G1[Cross-check vs.\nFDIC Call Report]:::cfo
+    G --> G2[Validate NIM, ROAE,\nEfficiency Ratios]:::cfo
+    G --> G3[Confirm Forward-Looking\nStatement Framing]:::cfo
+
+    G1 & G2 & G3 --> H
+
+    H{Attorney Review:\nItem 303 Completeness\n& Legal Sufficiency}:::decision
+    H -- Material Issues\nIdentified --> C
+    H -- Approved --> I
+
+    I([⚖️ Attorney: Section 11\nLiability Check]):::atty
+    I --> I1[Verify Material\nOmissions / Misstatements]:::atty
+    I --> I2[MD&A vs. Risk Factors\nConsistency Check]:::atty
+    I --> I3[MD&A vs. Audited F-Pages\nReconciliation]:::atty
+
+    I1 & I2 & I3 --> J
+
+    J{Final Partner\nSignoff}:::decision
+    J -- Revisions --> G
+    J -- Clear --> K
+
+    K([✅ MD&A Section\nFiled in S-1]):::final
+
+    classDef data fill:#3D2E08,stroke:#C9A84C,color:#E8D8A0,font-size:12px
+    classDef llm fill:#0E2A52,stroke:#4A72B8,color:#C8DCF0,font-size:12px
+    classDef cfo fill:#143D28,stroke:#4A8C6F,color:#B0DCC0,font-size:12px
+    classDef atty fill:#2A1A3C,stroke:#9A6EAC,color:#D0B0E8,font-size:12px
+    classDef decision fill:#3C1A14,stroke:#E27B6A,color:#F0C0B0,font-size:12px
+    classDef final fill:#1A3C28,stroke:#4ACC90,color:#B0F0D0,font-size:13px,font-weight:bold
+  </div>
+</div>
+
+<div class="footer-note">ATTORNEY–CLIENT PRIVILEGED · FOR INTERNAL USE ONLY · DDYB IPO WORKING GROUP</div>
+
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      background: '#0D2137',
+      primaryColor: '#0E2A52',
+      primaryTextColor: '#C8DCF0',
+      primaryBorderColor: '#4A72B8',
+      lineColor: '#C9A84C',
+      secondaryColor: '#143D28',
+      tertiaryColor: '#2A1A3C',
+      edgeLabelBackground: '#0B1929',
+      fontSize: '13px'
+    },
+    flowchart: {
+      curve: 'basis',
+      padding: 20,
+      nodeSpacing: 40,
+      rankSpacing: 55
+    }
+  });
+</script>
+</body>
+</html>
