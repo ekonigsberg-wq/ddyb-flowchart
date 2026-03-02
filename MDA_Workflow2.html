@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MD&A Workflow - DDYB S-1</title>
+<style>
+body{font-family:Arial,sans-serif;padding:20px;background:#fff}
+.header{display:flex;justify-content:space-between;margin-bottom:20px}
+h1{font-size:22px;color:#333;margin:0}
+.badge{background:#90EE90;padding:8px 14px;border-radius:4px;font-weight:bold;font-size:12px}
+.legend{display:flex;gap:15px;margin-bottom:15px;padding:12px;background:#f5f5f5;border-radius:8px;flex-wrap:wrap;font-size:11px}
+.box{width:16px;height:12px;border:2px solid;border-radius:3px;display:inline-block}
+.diamond{width:10px;height:10px;border:2px solid;transform:rotate(45deg);display:inline-block}
+.oval{width:20px;height:12px;border:2px solid;border-radius:8px;display:inline-block}
+.green{background:#90EE90;border-color:#228B22}
+.yellow{background:#FFFF99;border-color:#DAA520}
+.red{background:#FFB6C1;border-color:#DC143C}
+.blue{background:#ADD8E6;border-color:#4169E1}
+.workflow{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px;background:#fafafa;border-radius:12px}
+.phase{background:#333;color:#fff;padding:8px 20px;border-radius:6px;font-size:11px;font-weight:bold;margin:12px 0 8px}
+.step{padding:12px 18px;border-radius:6px;border:3px solid;font-size:11px;text-align:center;min-width:300px;max-width:400px}
+.step-diamond{width:85px;height:85px;transform:rotate(45deg);border:3px solid;display:flex;align-items:center;justify-content:center;margin:12px}
+.step-diamond span{transform:rotate(-45deg);font-size:9px;max-width:65px}
+.step-oval{padding:10px 25px;border-radius:25px;border:3px solid;font-size:11px;font-weight:bold}
+.arrow{width:2px;height:20px;background:#666;position:relative}
+.arrow::after{content:'';position:absolute;bottom:-5px;left:-4px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #666}
+.task-id{font-size:9px;color:#666;margin-bottom:3px}
+.task-owner{font-size:9px;color:#555;margin-top:5px;font-style:italic}
+.critical{border:3px dashed #DC143C;padding:15px;border-radius:12px;background:rgba(220,20,60,0.05)}
+.critical-label{font-size:10px;color:#DC143C;font-weight:bold;text-align:center;margin-bottom:8px}
+.stats{display:flex;gap:25px;padding:15px;background:#f0f0f0;border-radius:8px;margin-top:20px;justify-content:center;font-size:12px}
+</style>
+</head>
+<body>
+<div class="header"><div><h1>MD&A Section Workflow</h1><p style="font-size:12px;color:#666;margin-top:4px">DDYB Form S-1 IPO | 8 Tasks</p></div><div class="badge">Economically Relevant</div></div>
+<div class="legend"><strong>SHAPES:</strong> <span class="box" style="background:#ddd;border-color:#999"></span> Rectangle=Process <span class="diamond" style="background:#ddd;border-color:#999"></span> Diamond=Decision <span class="oval" style="background:#ddd;border-color:#999"></span> Oval=Start/End <strong style="margin-left:10px">BLOCKERS:</strong> <span class="box green"></span> 🟢 No Blocker <span class="box yellow"></span> 🟡 Soft <span class="box red"></span> 🔴 Hard</div>
+<div class="workflow">
+<div class="step-oval blue">START: VDR Data Available</div><div class="arrow"></div>
+<div class="phase">Phase 1C: Due Diligence</div>
+<div class="step green"><div class="task-id">DDYB_CompileFinData</div><strong>Compile loan portfolio, deposit, capital, NIM & credit data from VDR</strong><div class="task-owner">Owner: DDYB Management | 🟢 LLM-Executable</div></div><div class="arrow"></div>
+<div class="phase">Phase 2B: S-1 Drafting</div>
+<div class="step yellow"><div class="task-id">Acct_PrepareSelFinData</div><strong>Prepare Selected Financial Data (2yr EGC)</strong><div class="task-owner">Owner: MLP LLP | 🟡 Collaborative</div></div><div class="arrow"></div>
+<div class="step yellow"><div class="task-id">Issuer_DraftMDANarrative</div><strong>Draft MD&A narrative (NIM, loan growth, CECL, capital)</strong><div class="task-owner">Owner: DDYB CFO | 🟡 Collaborative</div></div><div class="arrow"></div>
+<div class="step green"><div class="task-id">Issuer_GenerateMDATables</div><strong>Generate MD&A tables (loan, deposit, NIM bridge)</strong><div class="task-owner">Owner: DDYB Management | 🟢 LLM-Executable</div></div><div class="arrow"></div>
+<div class="step green"><div class="task-id">Issuer_AnalyzeFinTrends</div><strong>Analyze NIM, ROAE, ROAA, efficiency ratio trends</strong><div class="task-owner">Owner: DDYB CFO | 🟢 LLM-Executable</div></div><div class="arrow"></div>
+<div class="step-diamond yellow"><span>MD&A draft complete?</span></div><div class="arrow"></div>
+<div class="critical"><div class="critical-label">⚠️ CRITICAL HUMAN GATE — SOX 302/906</div><div class="step red"><div class="task-id">Issuer_MgmtVerifyMDA</div><strong>Verify MD&A & certify (SOX 302/906)</strong><div class="task-owner">Owner: CEO/CFO | 🔴 Hard Blocker — Criminal liability</div></div></div><div class="arrow"></div>
+<div class="phase">Phase 2C: Review Cycles</div>
+<div class="step green"><div class="task-id">CompCounsel_CheckNarrConsist</div><strong>Check narrative consistency across sections</strong><div class="task-owner">Owner: LinWool LLP | 🟢 LLM-Executable</div></div><div class="arrow"></div>
+<div class="step green"><div class="task-id">CompCounsel_Review2CrossRefs</div><strong>Review cross-refs (MD&A→FS→Summary→Cap/Dil)</strong><div class="task-owner">Owner: LinWool LLP | 🟢 LLM-Executable</div></div><div class="arrow"></div>
+<div class="step-oval green">END: MD&A Ready for S-1</div>
+</div>
+<div class="stats"><div><strong style="color:#228B22">🟢 LLM:</strong> 5 (62.5%)</div><div><strong style="color:#DAA520">🟡 Collab:</strong> 2 (25%)</div><div><strong style="color:#DC143C">🔴 Human:</strong> 1 (12.5%)</div><div><strong>Total: 8</strong></div></div>
+</body>
+</html>
